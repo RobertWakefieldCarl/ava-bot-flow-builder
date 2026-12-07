@@ -1,8 +1,9 @@
 # OAuth client and permissions
 
 One OAuth **Client Credentials** grant runs every step of this skill. It is the same client the
-AVA harness MCP server uses (`GENESYS_CLIENT_ID` / `GENESYS_CLIENT_SECRET` / `AVA_HABITAT` in
-`~/.cursor/mcp.json`), so adding the scopes below to that client is usually all that is needed.
+AVA harness MCP server uses (`GENESYS_CLIENT_ID` / `GENESYS_CLIENT_SECRET` / `AVA_HABITAT` in the
+`.cursor/mcp.json` under your home folder), so adding the scopes below to that client is usually
+all that is needed.
 
 Client credentials grants have **no user**, so authorisation comes from the **role assigned to the
 OAuth client** plus the **divisions** that role is granted in. A missing division is the most common
@@ -38,7 +39,7 @@ not for `apply`.
 | Wrap-up codes (via ava-wrap-up-codes) | `GET/POST /api/v2/routing/wrapupcodes` | `routing:wrapupCode:view`, `routing:wrapupCode:add` |
 | Assign codes to queues | `POST /api/v2/routing/queues/{id}/wrapupcodes` | `routing:queue:edit` |
 | Custom summary (via ava-custom-summary) | `GET/POST /api/v2/conversations/summaries/settings` | `aiStudio:summaryConfig:view`, `aiStudio:summaryConfig:add` |
-| Read the General program | `GET /api/v2/speechandtextanalytics/programs`, `.../{id}/mappings` | `speechAndTextAnalytics:program:view` |
+| Read the General program | `GET /api/v2/speechandtextanalytics/programs` and `/programs/{id}/mappings` | `speechAndTextAnalytics:program:view` |
 | Map the bot flow into the program | `PUT /api/v2/speechandtextanalytics/programs/{id}/mappings` | `speechAndTextAnalytics:program:edit` |
 | Publish the program | `POST /api/v2/speechandtextanalytics/programs/publishjobs` | `speechAndTextAnalytics:program:publish` |
 
